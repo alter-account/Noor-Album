@@ -1,0 +1,222 @@
+/* =====================================================================
+   Soft romantic album - styles
+   Change the colours / fonts in the ":root" block below. Everything
+   else follows from those few values.
+   ===================================================================== */
+
+/* ---- Fonts (bundled in /fonts, so they work offline) ---------------- */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/great-vibes-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url("../fonts/jost-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/jost-latin-400-normal.woff2") format("woff2"); }
+
+/* ---- Palette & sizes ------------------------------------------------ */
+:root {
+  --bg:        #f8eee8;   /* warm cream behind the pages            */
+  --bg-blush:  #f3dcd9;   /* soft blush used in the background glow */
+  --paper:     #fffaf5;   /* the album page itself (warm ivory)     */
+  --ink:       #5b4247;   /* main text - soft, warm brown-rose      */
+  --ink-soft:  #8d6f73;   /* small text and icons                   */
+  --rose:      #b8737c;   /* muted rose accent                      */
+  --rose-soft: #ebd0cf;   /* pale rose for hovers / photo placeholders */
+
+  --serif:  "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --script: "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
+  --sans:   "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --page-w: min(92vw, 700px);
+  --page-h: min(calc(100vh - 150px), 900px);
+  --shadow: 0 1px 2px rgba(110, 60, 66, .08),
+            0 12px 32px rgba(110, 60, 66, .12),
+            0 34px 60px -24px rgba(110, 60, 66, .20);
+}
+@supports (height: 100dvh) {
+  :root { --page-h: min(calc(100dvh - 150px), 900px); }
+}
+
+/* ---- Base ----------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--sans);
+  background:
+    radial-gradient(1100px 700px at 15% 0%,   #fdf4ef 0%, transparent 60%),
+    radial-gradient(900px 620px  at 95% 100%, var(--bg-blush) 0%, transparent 62%),
+    var(--bg);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.nojs { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; font-family: var(--serif); font-size: 1.3rem; }
+
+/* ---- Stage & pages -------------------------------------------------- */
+.stage {
+  position: fixed; inset: 0;
+  perspective: 1500px;
+  touch-action: pan-y;            /* we handle left/right swipes ourselves */
+  cursor: grab;
+  user-select: none; -webkit-user-select: none;
+}
+.stage.dragging { cursor: grabbing; }
+
+.page {
+  position: absolute;
+  inset: 58px 0 92px 0;           /* leaves room for the music button and the nav */
+  margin: auto;
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+/* a hair-thin inner border, like a printed album page */
+.page::before {
+  content: ""; position: absolute; inset: 9px;
+  border: 1px solid rgba(184, 115, 124, .16);
+  border-radius: 6px; pointer-events: none;
+}
+.inner {
+  position: absolute; inset: 0;
+  padding: 26px 20px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 24px;
+}
+
+/* ---- Photos & videos ------------------------------------------------ */
+.set { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.set.stack { flex-direction: column; }
+
+.photo {
+  position: relative; flex: none; margin: 0;
+  border-radius: 4px; overflow: hidden;
+  background: var(--rose-soft);
+  box-shadow: 0 0 0 6px #fff, 0 8px 22px rgba(110, 60, 66, .18);
+}
+.set .photo:nth-child(odd)  { transform: rotate(-.6deg); }
+.set .photo:nth-child(even) { transform: rotate(.5deg); }
+.set .photo:only-child      { transform: none; }
+
+.photo img, .photo video {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none; user-select: none;
+}
+.photo img { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.photo.is-ready img { opacity: 1; }
+.photo video { cursor: pointer; }
+
+/* ---- The sweet note -------------------------------------------------- */
+.note {
+  margin: 0; max-width: 30em;
+  text-align: center; text-wrap: balance;
+  font: italic 500 clamp(1.1rem, 1.02rem + .45vw, 1.38rem)/1.5 var(--serif);
+  color: var(--ink);
+}
+
+/* ---- Cover ---------------------------------------------------------- */
+.arch {
+  height: min(38vh, 340px); aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 14px 14px;
+  box-shadow: 0 0 0 6px #fff, 0 10px 28px rgba(110, 60, 66, .20);
+}
+@supports (height: 100dvh) { .arch { height: min(38dvh, 340px); } }
+.arch img { border-radius: inherit; }
+.page--cover .inner { gap: 0; }
+
+.title {
+  margin: 26px 0 2px;
+  font: 400 clamp(3.8rem, 15vw, 5.8rem)/1.05 var(--script);
+  color: var(--rose);
+}
+.subtitle {
+  margin: 0 0 26px;
+  font: italic 500 clamp(1.1rem, 1rem + .5vw, 1.35rem)/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+.open, .again {
+  font-family: var(--sans); font-weight: 400;
+  letter-spacing: .22em; text-transform: uppercase; font-size: .8rem;
+}
+.open {
+  padding: 15px 38px; border-radius: 999px;
+  color: var(--rose); background: transparent;
+  border: 1px solid rgba(184, 115, 124, .55);
+  transition: background .3s, color .3s, transform .3s;
+}
+.open:hover { background: var(--rose); color: #fff; }
+.open:active { transform: scale(.98); }
+.hint {
+  margin: 18px 0 0; text-align: center;
+  font: 300 .78rem/1.4 var(--sans); letter-spacing: .1em; color: var(--ink-soft);
+}
+
+/* ---- Ending --------------------------------------------------------- */
+.page--end .inner { gap: 18px; padding-inline: 34px; }
+.end-script { margin: 0; font: 400 clamp(3rem, 12vw, 4.8rem)/1.1 var(--script); color: var(--rose); text-align: center; }
+.again {
+  margin-top: 10px; padding: 10px 6px; background: none; border: 0;
+  color: var(--ink-soft); border-bottom: 1px solid rgba(141, 111, 115, .4);
+}
+.again:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---- Music button & page controls ----------------------------------- */
+.music, .nav button {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  color: var(--rose);
+  background: rgba(255, 250, 245, .72);
+  border: 1px solid rgba(184, 115, 124, .28);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background .25s, opacity .25s, transform .25s;
+}
+.music:hover, .nav button:hover:not(:disabled) { background: #fff; }
+.music:active, .nav button:active:not(:disabled) { transform: scale(.94); }
+.music {
+  position: fixed; z-index: 500;
+  top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+}
+.music .slash { opacity: 0; transition: opacity .25s; }
+.music.is-off .slash { opacity: 1; }
+
+.nav {
+  position: fixed; z-index: 500; left: 50%; transform: translateX(-50%);
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 16px;
+  transition: opacity .5s;
+}
+.nav button { background: transparent; border-color: rgba(184, 115, 124, .22); }
+.nav button:disabled { opacity: .3; cursor: default; }
+.count {
+  min-width: 4.6em; text-align: center;
+  font: 300 .85rem/1 var(--sans); letter-spacing: .2em; color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+body.is-cover .nav { opacity: 0; pointer-events: none; }
+
+/* ---- Small screens -------------------------------------------------- */
+@media (max-width: 480px) {
+  .page { inset: 54px 0 84px 0; }
+  .inner { padding: 22px 16px; gap: 20px; }
+  .page::before { inset: 7px; }
+}
+@media (max-height: 640px) {
+  .arch { height: min(30vh, 340px); }
+  .title { margin-top: 14px; }
+  .subtitle { margin-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img { transition: none; }
+}
