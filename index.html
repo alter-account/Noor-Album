@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8eee8">
+  <meta name="robots" content="noindex, nofollow"><!-- keep this private album out of search engines -->
+  <title>Noor</title>
+  <link rel="stylesheet" href="css/album.css">
+</head>
+<body class="is-cover">
+
+  <!-- The pages are built from js/album-data.js -->
+  <main class="stage" id="stage" role="region" aria-roledescription="photo album" aria-label="Photo album"></main>
+
+  <!-- Music: tiny round button, top-right -->
+  <button class="music is-off" id="music" type="button" aria-label="Play music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+      <path class="slash" d="M3 3l18 18"/>
+    </svg>
+  </button>
+
+  <!-- Previous / next + page count -->
+  <nav class="nav" id="nav" aria-label="Pages">
+    <button id="prev" type="button" aria-label="Previous page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="Next page">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </nav>
+
+  <noscript><p class="nojs">This little album needs JavaScript switched on.</p></noscript>
+
+  <script src="js/album-data.js"></script>
+  <script src="js/album.js"></script>
+</body>
+</html>
